@@ -1,40 +1,22 @@
 package day02
 
 import (
-	"slices"
+	"fmt"
+	// "slices"
+
+	"github.com/spf13/cobra"
+
+	"github.com/reedlauber/adventofcode/pkg/helpers"
 )
 
-func isDampenedReportSafe(report []int) (safe bool) {
-  safe = IsReportSafe(report)
+var Step2Cmd = &cobra.Command{
+  Use:   "step2",
+  Short: "Runs AoC solutions for 2024, day 2, step 2",
+  Run: func(c *cobra.Command, args []string) {
+    data := helpers.GetData(c, SampleData, RealData)
+    count := GetSafeDampenedReportsCount(data)
 
-  if (safe) {
-    return
-  }
-
-  for i, _ := range report {
-    left := report[0:i]
-    right := report[i+1:]
-    reduced := slices.Concat(left, right)
-    safe = IsReportSafe(reduced)
-    if (safe) {
-      break
-    }
-  }
-
-
-  return
-}
-
-func Step2Result(data string) (r any) {
-  reports := Reports(data)
-
-  var safeReports [][]int
-
-  for _, report := range reports {
-    if isDampenedReportSafe(report) {
-      safeReports = append(safeReports, report)
-    }
-  }
-
-  return len(safeReports)
+		fmt.Println("2024, Day 2, Step 2")
+    fmt.Println(count)
+  },
 }

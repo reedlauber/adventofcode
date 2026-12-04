@@ -1,14 +1,22 @@
 package day02
 
-func Step1Result(data string) (r any) {
-  reports := Reports(data)
-  var safeReports [][]int
+import (
+	"fmt"
+	// "slices"
 
-  for _, report := range reports {
-    if IsReportSafe(report) {
-      safeReports = append(safeReports, report)
-    }
-  }
+	"github.com/spf13/cobra"
 
-  return len(safeReports)
+	"github.com/reedlauber/adventofcode/pkg/helpers"
+)
+
+var Step1Cmd = &cobra.Command{
+  Use:   "step1",
+  Short: "Runs AoC solutions for 2024, day 2, step 1",
+  Run: func(c *cobra.Command, args []string) {
+    data := helpers.GetData(c, SampleData, RealData)
+    count := GetSafeReportsCount(data)
+
+		fmt.Println("2024, Day 2, Step 1")
+    fmt.Println(count)
+  },
 }

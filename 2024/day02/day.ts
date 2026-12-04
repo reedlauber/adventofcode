@@ -46,6 +46,10 @@ class Day extends DayBase {
       }
     }
 
+    if (isSafe) {
+      console.log(`Safe report:`, report.join(' '));
+    }
+
     return isSafe;
   }
 

@@ -17,15 +17,16 @@ if (process.argv.includes('next')) {
       ) => Promise<string>;
     };
 
-    const shouldUseSample = !process.argv.includes('-r');
+    const shouldUseSample =
+      !process.argv.includes('-r') && !process.argv.includes('real');
 
     if (!dayModule) {
       throw new Error(`There is no day "${dayNum}" yet`);
     }
 
-    dayModule.getOutput(dayNum, step, shouldUseSample).then(() => {
-      process.exit(0);
-    });
+    // console.log(dayModule.getOutput);
+
+    dayModule.getOutput(dayNum, step, shouldUseSample);
   } catch (err) {
     console.error(err);
     process.exit(1);

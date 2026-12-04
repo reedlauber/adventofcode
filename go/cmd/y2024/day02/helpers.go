@@ -1,65 +1,73 @@
 package day02
 
 import (
+	"math"
+	"slices"
+
 	"github.com/reedlauber/adventofcode/pkg/helpers"
 )
 
-func Helper(data string) {
+func GetIsReportSafe(ints []int) (unsafe int) {
+	// ints := helpers.GetInts(line, " ")
+
+	unsafe = -1
+	var reportIncreasing bool
+
+	for i := 1; i < len(ints); i++ {
+		l := ints[i]
+		p := ints[i-1]
+		diff := math.Abs(float64(l - p))
+
+		increasing := l > p
+
+		if (i == 1) {
+			reportIncreasing = increasing
+		} else if increasing != reportIncreasing {
+			unsafe = i
+			break
+		}
+
+		if diff < 1 || diff > 3 {
+			unsafe = i
+			break
+		}
+	}
+
+	return unsafe
 }
 
-func Reports(data string) (reports [][]int) {
+func GetIsDampenedReportSafe(line string) (unsafe int) {
+	unsafe = GetIsReportSafe(helpers.GetInts(line, " "))
+
+	if unsafe > -1 {
+		ints := helpers.GetInts(line, " ")
+		badRemoved := slices.Concat(ints[:unsafe], ints[unsafe+1:])
+		unsafe = GetIsReportSafe(badRemoved)
+	}
+
+	return unsafe
+}
+
+func GetSafeReportsCount(data string) (count int) {
 	lines := helpers.GetLines(data)
 
 	for _, line := range lines {
-		reports = append(reports, helpers.GetInts(line, " "))
+		if GetIsReportSafe(helpers.GetInts(line, " ")) == -1 {
+			count++
+		}
 	}
 
-	return
+	return count
 }
 
-func IsReportSafe(report []int) (safe bool) {
-	var direction = 0; // -1 = decreasing, 0 = unset, 1 = increasing
+func GetSafeDampenedReportsCount(data string) (count int) {
+	lines := helpers.GetLines(data)
 
-	safe = true
-
-	for i, num := range report {
-		if i == 0 {
-			continue
-		}
-
-		prev := report[i-1]
-		diff := num - prev
-		
-		if (diff > 3 || diff < -3) {
-			// fmt.Println("diff too large")
-			safe = false
-			break
-		}
-
-		var pairDirection = 0
-
-		if (diff > 0) {
-			pairDirection = 1
-		} else if (diff < 0) {
-			pairDirection = -1
-		}
-
-		if (i == 1) {
-			direction = pairDirection
-		}
-
-		if (pairDirection == 0) {
-			// fmt.Println("Pair is equal")
-			safe = false
-			break
-		}
-
-		if (pairDirection != direction) {
-			// fmt.Println("Directions changed")
-			safe = false
-			break
+	for _, line := range lines {
+		if GetIsDampenedReportSafe(line) == -1 {
+			count++
 		}
 	}
 
-	return
+	return count
 }

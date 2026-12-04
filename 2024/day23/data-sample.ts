@@ -1,1 +1,54 @@
-export default `sample`.trim();
+export default `kh-tc
+qp-kh
+de-cg
+ka-co
+yn-aq
+qp-ub
+cg-tb
+vc-aq
+tb-ka
+wh-tc
+yn-cg
+kh-ub
+ta-co
+de-co
+tc-td
+tb-wq
+wh-td
+ta-ka
+td-qp
+aq-cg
+wq-ub
+ub-vc
+de-ta
+wq-aq
+wq-vc
+wh-yn
+ka-de
+kh-ta
+co-tc
+wh-qp
+tb-vc
+td-yn`.trim();
+
+/*
+ka-co
+   co-ta
+   co-de
+   co-tc
+
+ka-tb
+   tb-cg
+   tb-wq
+   tb-vc
+
+ka-ta
+   ta-co
+   ta-de
+   ta-kh
+
+ka-de
+   de-cg
+   de-co
+   de-ta
+*/

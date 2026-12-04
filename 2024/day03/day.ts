@@ -23,9 +23,9 @@ class Day extends DayBase {
   }
 
   step2() {
-    let enabled = true;
-    let scanning = true;
-    let position = 0;
+    // let enabled = true;
+    // let scanning = true;
+    // let position = 0;
     let scanData = this.data;
 
     const dos: number[] = [0];

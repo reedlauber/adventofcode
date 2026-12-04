@@ -1,17 +1,20 @@
-import fs from "fs";
-import { bold, dim, green, red, underline, white } from "colors";
+import fs from 'fs';
+import { bold, dim, green, red, underline, white } from 'colors';
 
 const getDayArg = () => {
-  const dayIndex = process.argv.findIndex((arg) => arg === "-d");
+  const dayIndex = process.argv.findIndex(
+    (arg) => arg === '-d' || arg === 'day'
+  );
 
+  // console.error(process.argv);
   if (dayIndex < 0) {
-    throw new Error("Day not supplied");
+    throw new Error('Day not supplied');
   }
 
   const day = Number(process.argv[dayIndex + 1]);
 
   if (Number.isNaN(day)) {
-    throw new Error("Day was not a number");
+    throw new Error('Day was not a number');
   }
 
   if (day < 1 || day > 25) {
@@ -22,16 +25,18 @@ const getDayArg = () => {
 };
 
 const getStepArg = () => {
-  const stepIndex = process.argv.findIndex((arg) => arg === "-s");
+  const stepIndex = process.argv.findIndex(
+    (arg) => arg === '-s' || arg === 'step'
+  );
 
   if (stepIndex < 0) {
-    throw new Error("Step not supplied");
+    throw new Error('Step not supplied');
   }
 
   const step = Number(process.argv[stepIndex + 1]);
 
   if (Number.isNaN(step)) {
-    throw new Error("Step was not a number");
+    throw new Error('Step was not a number');
   }
 
   if (step !== 1 && step !== 2) {
@@ -42,8 +47,8 @@ const getStepArg = () => {
 };
 
 const createNextDay = () => {
-  const year = "2024";
-  const dayDirs = fs.readdirSync("./").filter((item) => item.startsWith("day"));
+  const year = '2024';
+  const dayDirs = fs.readdirSync('./').filter((item) => item.startsWith('day'));
 
   const maxDay = dayDirs.reduce((acc, dir) => {
     const num = Number(dir.substring(3));
@@ -53,7 +58,7 @@ const createNextDay = () => {
     return acc;
   }, 0);
 
-  const nextDay = `${maxDay + 1}`.padStart(2, "0");
+  const nextDay = `${maxDay + 1}`.padStart(2, '0');
   const nextDir = `./day${nextDay}`;
 
   fs.mkdirSync(nextDir);
@@ -78,7 +83,7 @@ export abstract class DayBase {
   }
 
   protected get lines() {
-    return this._data.split("\n");
+    return this._data.split('\n');
   }
 
   protected linesMap<T>(mapFn: (line: string) => T) {
@@ -90,15 +95,15 @@ export abstract class DayBase {
   abstract step2(): number | string | undefined;
 
   getResult = (): number | string =>
-    (this._step === 1 ? this.step1() : this.step2()) ?? "unset";
+    (this._step === 1 ? this.step1() : this.step2()) ?? 'unset';
 
   printResult = () => {
     const result = this.getResult();
-    const dayText = green("Day");
+    const dayText = green('Day');
     const day = red(this._day);
-    const stepText = green("step");
+    const stepText = green('step');
     const step = red(this._step.toString());
-    const dataType = dim(this._isSample ? " (sample)" : "");
+    const dataType = dim(this._isSample ? ' (sample)' : '');
     console.log(
       white(
         `${dayText} ${day}, ${stepText} ${step}${dataType}: ${underline(
